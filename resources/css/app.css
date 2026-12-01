@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../views/**/*.blade.php";
+@source "../js/**/*.{js,ts,vue}";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/source-serif-4";
 
