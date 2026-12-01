@@ -51,7 +51,7 @@
 
     <main id="main-content">
         @if(session('success'))<div class="container alert" role="status">{{ session('success') }}</div>@endif
-        @if($errors->any())<div class="container alert alert-error" role="alert">{{ $errors->first() }}</div>@endif
+        @if($errors->any() && ! View::hasSection('handles-errors'))<div class="container alert alert-error" role="alert">{{ $errors->first() }}</div>@endif
         @yield('content')
     </main>
 
@@ -68,7 +68,7 @@
                 </div>
                 <div><p class="footer-title">Explore</p><nav class="footer-links"><a href="{{ route('catalog.index') }}">All books</a><a href="{{ route('catalog.index', ['format' => 'print_book']) }}">Print books</a><a href="{{ route('catalog.index', ['format' => 'ebook']) }}">E-books</a></nav></div>
                 <div><p class="footer-title">APF Press</p><nav class="footer-links"><a href="{{ route('about') }}">About us</a><a href="{{ route('board') }}">Editorial board</a><a href="{{ route('publish') }}">Publish with us</a></nav></div>
-                <div><p class="footer-title">Contact</p><nav class="footer-links"><a href="mailto:apf.press@rogers.com">apf.press@rogers.com</a><a href="tel:+14168171266">416-817-1266</a><a href="{{ route('contact') }}">Send an inquiry</a></nav></div>
+                <div><p class="footer-title">Contact</p><nav class="footer-links"><a href="mailto:{{ config('apf.support_email') }}">{{ config('apf.support_email') }}</a><a href="tel:+14168171266">416-817-1266</a><a href="{{ route('contact') }}">Send an inquiry</a></nav></div>
             </div>
             <div class="footer-bottom"><span>© {{ date('Y') }} APF Press. All rights reserved.</span><span>Toronto, Ontario, Canada · Prices in CAD</span></div>
         </div>

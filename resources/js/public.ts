@@ -3,6 +3,9 @@ import AddToCart from './components/AddToCart.vue';
 import CartDrawer from './components/CartDrawer.vue';
 import CheckoutSummary from './components/CheckoutSummary.vue';
 import MobileNav from './components/MobileNav.vue';
+import { initializeContactForms } from './lib/contact-form';
+
+initializeContactForms();
 
 document.querySelectorAll<HTMLElement>('[data-add-to-cart]').forEach((element) => {
     createApp(AddToCart, { offeringId: Number(element.dataset.offeringId), label: element.dataset.label }).mount(element);

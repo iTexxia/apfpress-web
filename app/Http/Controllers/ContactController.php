@@ -16,11 +16,24 @@ class ContactController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email:rfc', 'max:255'],
-            'subject' => ['required', 'string', 'max:160'],
-            'message' => ['required', 'string', 'max:5000'],
+            'name' => ['bail', 'required', 'string', 'min:2', 'max:120'],
+            'email' => ['bail', 'required', 'string', 'email:rfc,strict,filter', 'max:255'],
+            'subject' => ['bail', 'required', 'string', 'min:3', 'max:160'],
+            'message' => ['bail', 'required', 'string', 'min:10', 'max:5000'],
             'website' => ['nullable', 'max:0'],
+        ], [
+            'name.required' => 'Enter your name.',
+            'name.min' => 'Your name must be at least 2 characters.',
+            'name.max' => 'Your name cannot exceed 120 characters.',
+            'email.required' => 'Enter your email address.',
+            'email.email' => 'Enter a valid email address, such as name@example.com.',
+            'email.max' => 'Your email address cannot exceed 255 characters.',
+            'subject.required' => 'Enter a subject.',
+            'subject.min' => 'Your subject must be at least 3 characters.',
+            'subject.max' => 'Your subject cannot exceed 160 characters.',
+            'message.required' => 'Enter your message.',
+            'message.min' => 'Your message must be at least 10 characters.',
+            'message.max' => 'Your message cannot exceed 5,000 characters.',
         ]);
         unset($data['website']);
 

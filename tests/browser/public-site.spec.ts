@@ -205,6 +205,29 @@ test('catalogue, book, content, and contact pages form a coherent public journey
     expect(monitor.localFailures, monitor.localFailures.join('\n')).toEqual([]);
 });
 
+test('contact form highlights every invalid field before submission', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Validation behavior is viewport independent.');
+    const monitor = monitorBrowser(page);
+
+    await page.goto('/contact', { waitUntil: 'domcontentloaded' });
+    await page.locator('#name').fill('A');
+    await page.locator('#email').fill('reader@localhost');
+    await page.locator('#subject').fill('Hi');
+    await page.locator('#message').fill('Too short');
+    await page.getByRole('button', { name: /Send your message/i }).click();
+
+    await expect(page.locator('#contact-error-summary')).toBeVisible();
+    await expect(page.locator('#name-error')).toHaveText('Your name must be at least 2 characters.');
+    await expect(page.locator('#email-error')).toHaveText('Enter a valid email address, such as name@example.com.');
+    await expect(page.locator('#subject-error')).toHaveText('Your subject must be at least 3 characters.');
+    await expect(page.locator('#message-error')).toHaveText('Your message must be at least 10 characters.');
+    await expect(page.locator('#name')).toBeFocused();
+    await expect(page.locator('.field-invalid')).toHaveCount(4);
+    await expect(page).toHaveURL(/\/contact$/);
+    expect(monitor.browserErrors, monitor.browserErrors.join('\n')).toEqual([]);
+    expect(monitor.localFailures, monitor.localFailures.join('\n')).toEqual([]);
+});
+
 test('reader account entry pages remain usable at every viewport', async ({ page }) => {
     const monitor = monitorBrowser(page);
 

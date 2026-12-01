@@ -1369,6 +1369,17 @@ h3 {
     color: var(--danger);
     font-size: 0.7rem;
 }
+.form-error-summary {
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #d8aaa0;
+    border-left: 3px solid var(--danger);
+    background: var(--danger-tint);
+    color: var(--ink);
+}
+.form-error-summary:focus { outline: 2px solid var(--danger); outline-offset: 3px; }
+.form-error-summary strong { display: block; font-family: var(--serif); }
+.form-error-summary p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.72rem; }
 .form-submit {
     margin-top: 1.5rem;
 }

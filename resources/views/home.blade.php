@@ -5,7 +5,7 @@
 
 @push('structured-data')
 @php
-    $organizationSchema = ['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'APF Press', 'url' => url('/'), 'logo' => asset('images/apf-press-logo.png'), 'description' => 'Independent Canadian academic publisher committed to critical and under-represented scholarship.', 'email' => 'apf.press@rogers.com', 'telephone' => '+1-416-817-1266', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Toronto', 'addressRegion' => 'ON', 'addressCountry' => 'CA']];
+    $organizationSchema = ['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'APF Press', 'url' => url('/'), 'logo' => asset('images/apf-press-logo.png'), 'description' => 'Independent Canadian academic publisher committed to critical and under-represented scholarship.', 'email' => config('apf.support_email'), 'telephone' => '+1-416-817-1266', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Toronto', 'addressRegion' => 'ON', 'addressCountry' => 'CA']];
 @endphp
 <script nonce="{{ Vite::cspNonce() }}" type="application/ld+json">{!! json_encode($organizationSchema, JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush

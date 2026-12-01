@@ -34,8 +34,7 @@ class ContactFormTest extends TestCase
 
         Notification::assertSentOnDemand(
             ContactInquiryNotification::class,
-            fn (ContactInquiryNotification $notification, array $channels, object $notifiable) =>
-                $notifiable->routes['mail'] === 'editorial@example.com'
+            fn (ContactInquiryNotification $notification, array $channels, object $notifiable) => $notifiable->routes['mail'] === 'editorial@example.com'
                 && $notification->inquiry->is($inquiry),
         );
     }
@@ -47,6 +46,31 @@ class ContactFormTest extends TestCase
         $this->post('/contact', [
             'name' => '', 'email' => 'invalid', 'subject' => '', 'message' => '', 'website' => 'bot.example',
         ])->assertSessionHasErrors(['name', 'email', 'subject', 'message', 'website']);
+
+        $this->assertDatabaseCount('contact_inquiries', 0);
+        Notification::assertNothingSent();
+    }
+
+    public function test_contact_form_rejects_malformed_and_too_short_inputs_with_clear_feedback(): void
+    {
+        Notification::fake();
+
+        $response = $this->followingRedirects()->from('/contact')->post('/contact', [
+            'name' => 'A',
+            'email' => 'reader@localhost',
+            'subject' => 'Hi',
+            'message' => 'Too short',
+            'website' => '',
+        ]);
+
+        $response
+            ->assertOk()
+            ->assertSee('We couldn’t send your message yet.')
+            ->assertSee('Your name must be at least 2 characters.')
+            ->assertSee('Enter a valid email address, such as name@example.com.')
+            ->assertSee('Your subject must be at least 3 characters.')
+            ->assertSee('Your message must be at least 10 characters.')
+            ->assertSee('aria-invalid="true"', false);
 
         $this->assertDatabaseCount('contact_inquiries', 0);
         Notification::assertNothingSent();
